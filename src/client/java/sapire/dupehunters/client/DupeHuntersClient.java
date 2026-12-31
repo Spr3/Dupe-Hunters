@@ -21,6 +21,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.awt.*;
+import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.ArrayList;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 
@@ -68,20 +73,7 @@ public class DupeHuntersClient implements ClientModInitializer {
 			Button button3 = Button.builder(Component.literal("Delay Packets: " + !DelayUIPackets), button -> {
 				DelayUIPackets = !DelayUIPackets;
 				button.setMessage(Component.literal("Delay Packets: "+ !DelayUIPackets));
-				if(DelayUIPackets && MinecraftClient.getConnection() != null) {
-					PlayerGui.toastManager().addToast(
-							new SystemToast(SystemToast.SystemToastId.NARRATOR_TOGGLE, Component.nullToEmpty(Integer.toString(DelayedUIPackets.toArray().length) + " packets were sent"), Component.nullToEmpty("This is a toast."))
-					);
-					for (Packet<?> packet : DelayedUIPackets) {
-						MinecraftClient.getConnection().send(packet);
-					}
-					if (MinecraftPlayer != null) {
-						PlayerGui.toastManager().addToast(
-								new SystemToast(SystemToast.SystemToastId.NARRATOR_TOGGLE, Component.nullToEmpty("YAY"), Component.nullToEmpty("This is a toast."))
-						);
-					}
-					DelayedUIPackets.clear();
-				}
+				SendDelayedPackets(MinecraftClient, PlayerGui, MinecraftPlayer);
 			}).bounds(6, 80, 130, 20).build();
 
 			Button button4 = Button.builder(Component.literal("Send Packets: "+ SendUIPACKETS), button -> {
@@ -91,15 +83,7 @@ public class DupeHuntersClient implements ClientModInitializer {
 
 			Button button6 = Button.builder(Component.literal("Send Packets + Disconnect"), button -> {
 				DelayUIPackets = !DelayUIPackets;
-				if(DelayUIPackets && MinecraftClient.getConnection() != null) {
-					PlayerGui.toastManager().addToast(
-							new SystemToast(SystemToast.SystemToastId.NARRATOR_TOGGLE, Component.nullToEmpty(Integer.toString(DelayedUIPackets.toArray().length) + " packets were sent"), Component.nullToEmpty("This is a toast."))
-					);
-					for (Packet<?> packet : DelayedUIPackets) {
-						MinecraftClient.getConnection().send(packet);
-					}
-					DelayedUIPackets.clear();
-				}
+				SendDelayedPackets(MinecraftClient, PlayerGui, MinecraftPlayer);
 				MinecraftClient.gui.setScreen(null);
 				if (MinecraftClient.level != null) {
 					MinecraftClient.level.disconnect(ClientLevel.DEFAULT_QUIT_MESSAGE);
@@ -112,6 +96,16 @@ public class DupeHuntersClient implements ClientModInitializer {
 				}
 			}).bounds(6, 120, 130, 20).build();
 
+			Button button8 = Button.builder(Component.literal("youtube.com/@Sapire"), button -> {
+                try {
+                    Desktop.getDesktop().browse(new URI("https://www.youtube.com/@Sapire"));
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                } catch (URISyntaxException e) {
+                    throw new RuntimeException(e);
+                }
+            }).bounds(6, 180, 130, 20).build();
+
 
 			Screens.getWidgets(screen).add(button1);
 			Screens.getWidgets(screen).add(button2);
@@ -120,6 +114,24 @@ public class DupeHuntersClient implements ClientModInitializer {
 			Screens.getWidgets(screen).add(button5);
 			Screens.getWidgets(screen).add(button6);
 			Screens.getWidgets(screen).add(button7);
+			Screens.getWidgets(screen).add(button8);
 		});
+	}
+
+	private void SendDelayedPackets(Minecraft minecraftClient, Gui playerGui, Player minecraftPlayer) {
+		if(DelayUIPackets && minecraftClient.getConnection() != null) {
+			playerGui.toastManager().addToast(
+					new SystemToast(SystemToast.SystemToastId.NARRATOR_TOGGLE, Component.nullToEmpty(Integer.toString(DelayedUIPackets.toArray().length) + " packets were sent"), Component.nullToEmpty("This is a toast."))
+			);
+			for (Packet<?> packet : DelayedUIPackets) {
+				minecraftClient.getConnection().send(packet);
+			}
+			if (minecraftPlayer != null) {
+				playerGui.toastManager().addToast(
+						new SystemToast(SystemToast.SystemToastId.NARRATOR_TOGGLE, Component.nullToEmpty("YAY"), Component.nullToEmpty("This is a toast."))
+				);
+			}
+			DelayedUIPackets.clear();
+		}
 	}
 }
