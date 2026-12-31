@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "dupefinders",
+	"version": "1.0.0 - 26.4",
+	"name": "DupeFinders",
+	"description": "This is a Minecraft Dupe Client to find duplication glitch's on Minecraft Plugins",
+	"authors": [
+		"lumin₇₇₇",
+		"MrBreakNFix"
+	],
+	"license": "GPL-3.0",
+	"icon": "assets/dupe-hunters/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"sapire.dupehunters.DupeHunters"
+		],
+		"client": [
+			"sapire.dupehunters.client.DupeHuntersClient"
+		]
+	},
+	"mixins": [
+		"dupe-hunters.mixins.json",
+		{
+			"config": "dupe-hunters.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

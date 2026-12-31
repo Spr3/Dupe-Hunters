@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "sapire.dupehunters.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"PacketsMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
