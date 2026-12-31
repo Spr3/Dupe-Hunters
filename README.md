@@ -8,6 +8,7 @@ Code Helper: [MrBeakNFix](https://github.com/MrBreakNFix)
 
 Date Set Public: 12/29/2026
 # Downloads (Minecraft Versions)
+[26.4.1](https://github.com/Spr3/Dupe-Hunters/releases/download/26.4.1/dupe-hunters-26.4.1.jar)
 [26.4](https://github.com/Spr3/Dupe-Hunters/releases/download/26.4v1.1/dupe-hunters-26.4-v1.1.jar)
 [26.3](https://github.com/Spr3/Dupe-Hunters/releases/download/26.3v1.1/dupe-hunters-26.3-v1.1.jar)
 # License
