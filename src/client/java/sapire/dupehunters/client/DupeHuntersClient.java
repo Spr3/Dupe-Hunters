@@ -46,11 +46,11 @@ public class DupeHuntersClient implements ClientModInitializer {
 			if (!(screen instanceof AbstractContainerScreen<?>)) return;
 			Minecraft MinecraftClient = Minecraft.getInstance();
 			Gui PlayerGui = MinecraftClient.gui;
-			Screen MinecraftScreen = PlayerGui.screen();
+			Screen MinecraftScreen = MinecraftClient.screen;
 			Player MinecraftPlayer = MinecraftClient.player;
 
 			Button button1 = Button.builder(net.minecraft.network.chat.Component.literal("Close Without Packets"), button -> {
-				PlayerGui.setScreen(null);
+				MinecraftClient.setScreen(null);
 			}).bounds(6, 40, 130, 20).build();
 
 			Button button2 = Button.builder(net.minecraft.network.chat.Component.literal("Save GUI"), button -> {
@@ -61,10 +61,10 @@ public class DupeHuntersClient implements ClientModInitializer {
 			}).bounds(6, 60, 130, 20).build();
 
 			Button button7 = Button.builder(Component.literal("Load Gui"), button -> {
-				PlayerGui.toastManager().addToast(
+				MinecraftClient.getToastManager().addToast(
 						new SystemToast(SystemToast.SystemToastId.NARRATOR_TOGGLE, Component.nullToEmpty(storedScreen.getTitle().getString()), Component.nullToEmpty("This is a toast."))
 				);
-				PlayerGui.setScreen(storedScreen);
+				MinecraftClient.setScreen(storedScreen);
 				if (MinecraftPlayer != null) {
 					MinecraftPlayer.containerMenu = screendata;
 				}
@@ -84,7 +84,7 @@ public class DupeHuntersClient implements ClientModInitializer {
 			Button button6 = Button.builder(Component.literal("Send Packets + Disconnect"), button -> {
 				DelayUIPackets = !DelayUIPackets;
 				SendDelayedPackets(MinecraftClient, PlayerGui, MinecraftPlayer);
-				MinecraftClient.gui.setScreen(null);
+				MinecraftClient.setScreen(null);
 				if (MinecraftClient.level != null) {
 					MinecraftClient.level.disconnect(ClientLevel.DEFAULT_QUIT_MESSAGE);
 				}
@@ -120,16 +120,11 @@ public class DupeHuntersClient implements ClientModInitializer {
 
 	private void SendDelayedPackets(Minecraft minecraftClient, Gui playerGui, Player minecraftPlayer) {
 		if(DelayUIPackets && minecraftClient.getConnection() != null) {
-			playerGui.toastManager().addToast(
+			minecraftClient.getToastManager().addToast(
 					new SystemToast(SystemToast.SystemToastId.NARRATOR_TOGGLE, Component.nullToEmpty(Integer.toString(DelayedUIPackets.toArray().length) + " packets were sent"), Component.nullToEmpty("This is a toast."))
 			);
 			for (Packet<?> packet : DelayedUIPackets) {
 				minecraftClient.getConnection().send(packet);
-			}
-			if (minecraftPlayer != null) {
-				playerGui.toastManager().addToast(
-						new SystemToast(SystemToast.SystemToastId.NARRATOR_TOGGLE, Component.nullToEmpty("YAY"), Component.nullToEmpty("This is a toast."))
-				);
 			}
 			DelayedUIPackets.clear();
 		}
