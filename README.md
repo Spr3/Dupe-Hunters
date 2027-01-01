@@ -14,7 +14,7 @@ Date Set Public: 12/29/2026
 [26.2](https://github.com/Spr3/Dupe-Hunters/releases/download/26.2/dupe-hunters-26.2.jar)
 [26.1.2](https://github.com/Spr3/Dupe-Hunters/releases/download/26.1.2/dupe-hunters-26.1.2.jar)
 [26.1.1](https://github.com/Spr3/Dupe-Hunters/releases/download/26.1.1/dupe-hunters-26.1.1.jar)
-
+26.1
 # License
 If you use **ANY** code from the source:
 - You must disclose the source code of your modified work and the source code you took from this project. This means you are not allowed to use code from this project (even partially) in a closed-source and/or obfuscated application.
