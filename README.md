@@ -13,6 +13,7 @@ Date Set Public: 12/29/2026
 [26.3](https://github.com/Spr3/Dupe-Hunters/releases/download/26.3v1.1/dupe-hunters-26.3-v1.1.jar)
 [26.2](https://github.com/Spr3/Dupe-Hunters/releases/download/26.2/dupe-hunters-26.2.jar)
 [26.1.2](https://github.com/Spr3/Dupe-Hunters/releases/download/26.1.2/dupe-hunters-26.1.2.jar)
+[26.1.1](https://github.com/Spr3/Dupe-Hunters/releases/download/26.1.1/dupe-hunters-26.1.1.jar)
 
 # License
 If you use **ANY** code from the source:
